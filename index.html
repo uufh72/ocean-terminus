@@ -5337,7 +5337,9 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
     box('woodDark', 0.14, 0.1, 13.9, -4.03, 3.52, 0.3);
     box('woodDark', 0.14, 0.1, 13.9, -4.03, 4.3, 0.3);
     // east posters (bay 6 + narrow strip near bay 1)
-    box('woodDark', 0.75, 1.05, 0.06, -4.06, 2.72, 6.62);
+    // backing must be thin in X and wide along Z (the old w=0.75/d=0.06 box stuck 0.37 m out of the
+    // east wall as a dark fin and sliced the holiday poster in two)
+    box('woodDark', 0.08, 1.05, 0.75, -4.06, 2.72, 6.62);
     signPlane(TX.posterHoliday, 0.63, 0.86, -4.015, 2.72, 6.62, PI / 2, { rough: 0.6, glow: 0.1, name: 'poster-holiday' });
     // west wall decorations (seen from the west/quay side)
     function westWindow(cz, w, yC, h) {
@@ -5625,10 +5627,11 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
     box('brass', 2.08, 0.05, 0.12, -4.03, 4.21, CF.z);
     box('brass', 2.08, 0.05, 0.12, -4.03, 3.55, CF.z);
     signPlane(TX.cafeSign, 1.94, 0.545, -4.018, 3.88, CF.z, PI / 2, { rough: 0.46, glow: 0.16, name: 'cafe-sign' });
-    // menu board on wall next to hatch
-    box('woodDark', 0.56, 0.68, 0.055, -4.065, 2.78, 3.68);
-    box('brassDark', 0.6, 0.035, 0.07, -4.05, 3.13, 3.68);
-    signPlane(TX.menu, 0.46, 0.575, -4.03, 2.78, 3.68, PI / 2, { rough: 0.7, glow: 0.08, name: 'menu-board' });
+    // menu board on the wall bay between the z=3.4 post and the bay-3 window; thin in X, wide in Z,
+    // lifted 2 cm above the window sill and narrowed so it clears both the post and the window frame
+    box('woodDark', 0.09, 0.68, 0.50, -4.065, 2.90, 3.76);
+    box('brassDark', 0.10, 0.035, 0.54, -4.03, 3.255, 3.76);
+    signPlane(TX.menu, 0.42, 0.525, -4.015, 2.90, 3.76, PI / 2, { rough: 0.7, glow: 0.08, name: 'menu-board' });
     // counter still-life: cups, kettle, cake stand, vase
     [[1.42, 'ceramicCream', 0.044, 0.075], [1.58, 'fabricCoral', 0.042, 0.07], [1.74, 'ceramicCream', 0.046, 0.08]].forEach(([cz, k, rr, hh]) => {
       lathe(k, [[rr * 0.72, 0], [rr, 0.02], [rr, hh - 0.02], [rr * 1.12, hh], [rr * 0.8, hh], [0.0001, 0.001]].map(p => [Math.max(0.0001, p[0]), p[1]]), CF.cx + 0.05, 2.286, cz, 10);
